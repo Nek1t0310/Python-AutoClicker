@@ -77,7 +77,7 @@ def hotkeys_any_layout(event):
         67: "<<Copy>>",       # C
         86: "<<Paste>>",      # V
         88: "<<Cut>>",        # X
-        90: "<<Undo>>"        # Z (В tk.Entry ctrl + z НЕ РАБОТАЕТ, оставил для приличия)
+        90: "<<Undo>>"        # Z (В tk.Entry ctrl + z НЕ РАБОТАЕТ, реализовал своё решение)
     }
     
     if event.keycode in hotkeys:
