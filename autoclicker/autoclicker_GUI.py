@@ -6,6 +6,7 @@ import winsound
 import threading
 import tkinter as tk
 from tkinter import ttk
+from UndoModule import EntryUndo
 from tkinter import messagebox
 from pynput.keyboard import KeyCode
 from pynput.mouse import Button, Controller
@@ -720,6 +721,10 @@ def load_settings():
         active_hotkey()
         sync_selected_buttons()
 
+        # загружаем данные для каждого поля Entry
+        for undo_load in entry_undos:
+            undo_load.reset_history()
+
     except FileNotFoundError:
         messagebox.showwarning(
             "Attention",
@@ -853,6 +858,13 @@ offset_choice_label = tk.Entry(bottom_frame_top,
                             )
 offset_choice_label.insert(0, "20")
 offset_choice_label.pack(side="left", padx=(10, 0))
+
+entry_undos = [
+    EntryUndo(min_entry),
+    EntryUndo(sec_entry),
+    EntryUndo(millisec_entry),
+    EntryUndo(offset_choice_label)
+]
 
 offset_time = tk.Label(bottom_frame_top,
                          font="Arial 14",
